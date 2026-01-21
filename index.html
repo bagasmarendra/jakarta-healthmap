@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jakarta HealthMap — WebGIS Fasilitas Kesehatan</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="badge">Interactive WebGIS</div>
+      <h1 class="hero-title">Jakarta HealthMap</h1>
+      <div class="hero-id">Bagaskara Putera Marendra · NIM 24611047</div>
+      <p>Persebaran fasilitas kesehatan di <b>DKI Jakarta</b> per kota administratif</p>
+      <div class="hero-actions">
+        <button id="btn-reset" class="btn">Reset View</button>
+        <button id="btn-clear" class="btn btn-ghost">Clear Pilihan Wilayah</button>
+      </div>
+    </div>
+  </header>
+
+ <main class="layout">
+  <section class="map-wrap">
+    <div id="map"></div>
+
+    <div class="basemap-switch">
+      <div class="switch-title">Basemap</div>
+      <button class="switch-btn active" data-base="osm">OSM</button>
+      <button class="switch-btn" data-base="light">Light</button>
+      <button class="switch-btn" data-base="sat">Satellite</button>
+    </div>
+  </section>
+
+  <aside class="panel glass" id="side-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Insight Wilayah</h2>
+        <div class="sub muted">Klik kota administratif untuk lihat ringkasan</div>
+      </div>
+      <div class="chip" id="chip-region">Belum dipilih</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Faskes</div>
+        <div class="stat-value" id="stat-total">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Rumah Sakit</div>
+        <div class="stat-value" id="stat-rs">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Klinik/Puskesmas</div>
+        <div class="stat-value" id="stat-klinik">-</div>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h3>Info Data</h3>
+      <p class="muted">
+        Titik faskes akan otomatis <b>terfilter</b> sesuai wilayah yang kamu klik.
+        Tekan <b>Clear Pilihan Wilayah</b> untuk menampilkan semua titik.
+      </p>
+      <div class="meta">
+        <div class="meta-row"><span>Sumber</span><b>OpenStreetMap (OSM)</b></div>
+        <div class="meta-row"><span>Wilayah</span><b>Kota Administratif DKI Jakarta</b></div>
+        <div class="meta-row"><span>Atribut</span><b>Nama, alamat, kategori</b></div>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h3>Deskripsi Peta</h3>
+      <p class="muted">
+        Peta ini menampilkan persebaran fasilitas kesehatan di DKI Jakarta berdasarkan
+        kota administratif. Gunakan skala, arah mata angin, dan legenda untuk membaca
+        informasi spasial dengan lebih jelas.
+      </p>
+    </div>
+
+    <div class="section card">
+      <div class="section-head">
+        <h3>Top 10 Faskes</h3>
+        <span class="pill">di wilayah terpilih</span>
+      </div>
+      <div class="list" id="top-list">
+        <div class="muted">Pilih wilayah untuk menampilkan daftar.</div>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h3>Legenda</h3>
+      <div class="legend">
+        <div class="legend-item">
+          <img src="img/hospital.png" alt="RS" />
+          <span>Rumah Sakit</span>
+        </div>
+        <div class="legend-item">
+          <img src="img/clinic.png" alt="Klinik" />
+          <span>Klinik / Puskesmas</span>
+        </div>
+        <div class="legend-item">
+          <span class="swatch"></span>
+          <span>Kota administratif</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
